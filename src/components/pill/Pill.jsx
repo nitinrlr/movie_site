@@ -14,6 +14,7 @@ const Pill = (props) => {
                 className={pillClass}
                 data-tooltip-id="pill-tip"
                 data-tooltip-content={props.tip}
+                onClick={props.onClick}
             >
                 {props.name}
             </button>

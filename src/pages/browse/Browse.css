@@ -45,7 +45,8 @@
 }
 
 /* shows until movies come back from the server */
-.browse .loading {
+.browse .loading,
+.browse .no-movies {
     color: var(--color-text-muted);
     text-align: center;
     padding: 30px 5%;

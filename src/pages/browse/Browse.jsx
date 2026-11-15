@@ -8,9 +8,23 @@ import AddMovieForm from "../../components/add-movie-form/AddMovieForm";
 // movies and images come from render server
 const server_url = "https://moviebuzz-backend-fsd2.onrender.com/";
 
+// one pill for each genre, the tip shows when you hover
+const genres = [
+    {name: "All", tip: "Every movie in our catalog"},
+    {name: "Action", tip: "Explosions, chases, and big fights"},
+    {name: "Comedy", tip: "Movies made to make you laugh"},
+    {name: "Drama", tip: "Serious, character driven stories"},
+    {name: "Sci-Fi", tip: "Space, science, and the future"},
+    {name: "Horror", tip: "Scary movies best watched with the lights on"},
+    {name: "Thriller", tip: "Suspense that keeps you on the edge of your seat"},
+    {name: "Romance", tip: "Love stories and happy endings"},
+    {name: "Animation", tip: "Animated films for all ages"}
+];
+
 const Browse = () => {
     const [movies, setMovies] = useState([]);
     const [showForm, setShowForm] = useState(false);
+    const [genre, setGenre] = useState("All");
 
     useEffect(() => {
         const getMovies = async () => {
@@ -35,6 +49,13 @@ const Browse = () => {
         formButtonText = "Close Form";
     }
 
+    // only show the movies in the picked genre
+    let shownMovies = movies;
+
+    if (genre !== "All") {
+        shownMovies = movies.filter((movie) => movie.genre === genre);
+    }
+
     return (
         <div className="browse">
             <section className="browse-top">
@@ -51,21 +72,22 @@ const Browse = () => {
             {showForm && <AddMovieForm serverUrl={server_url} onAdd={addMovie} />}
             <nav className="genre-filter">
                 <ul>
-                    <Pill name="All" tip="Every movie in our catalog" active={true} />
-                    <Pill name="Action" tip="Explosions, chases, and big fights" />
-                    <Pill name="Comedy" tip="Movies made to make you laugh" />
-                    <Pill name="Drama" tip="Serious, character driven stories" />
-                    <Pill name="Sci-Fi" tip="Space, science, and the future" />
-                    <Pill name="Horror" tip="Scary movies best watched with the lights on" />
-                    <Pill name="Thriller" tip="Suspense that keeps you on the edge of your seat" />
-                    <Pill name="Romance" tip="Love stories and happy endings" />
-                    <Pill name="Animation" tip="Animated films for all ages" />
+                    {genres.map((item) => (
+                        <Pill
+                            key={item.name}
+                            name={item.name}
+                            tip={item.tip}
+                            active={genre === item.name}
+                            onClick={() => setGenre(item.name)}
+                        />
+                    ))}
                 </ul>
                 <Tooltip id="pill-tip" />
             </nav>
             {movies.length === 0 && <p className="loading">Loading movies...</p>}
+            {movies.length > 0 && shownMovies.length === 0 && <p className="no-movies">No {genre} movies yet. Add one with the button above!</p>}
             <section className="movie-grid">
-                {movies.map((movie) => (
+                {shownMovies.map((movie) => (
                     <MovieCard
                         key={movie._id}
                         image={server_url + movie.img_name}
