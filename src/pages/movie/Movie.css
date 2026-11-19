@@ -61,6 +61,18 @@
     padding: 80px 5%;
 }
 
+.movie-hero .edit-button {
+    margin-top: 20px;
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    font-weight: bold;
+    font-size: 14px;
+    border: none;
+    border-radius: 20px;
+    padding: 9px 20px;
+    cursor: pointer;
+}
+
 .movie-body {
     display: flex;
     gap: 35px;

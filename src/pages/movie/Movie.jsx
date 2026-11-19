@@ -5,6 +5,7 @@ import CastCard from "../../components/cast-card/CastCard";
 import ReviewCard from "../../components/review-card/ReviewCard";
 import DetailItem from "../../components/detail-item/DetailItem";
 import MovieCard from "../../components/movie-card/MovieCard";
+import EditMovieForm from "../../components/edit-movie-form/EditMovieForm";
 
 // movies and images come from render server
 const server_url = "https://moviebuzz-backend-fsd2.onrender.com/";
@@ -13,10 +14,12 @@ const Movie = () => {
     
     const {id} = useParams();
     const [movies, setMovies] = useState([]);
+    const [showEdit, setShowEdit] = useState(false);
 
     // runs when the page loads and again when a different movie is clicked
     useEffect(() => {
         window.scrollTo(0, 0);
+        setShowEdit(false);
 
         const getMovies = async () => {
             const response = await fetch(server_url + "api/movies");
@@ -37,6 +40,26 @@ const Movie = () => {
 
     const otherMovies = movies.filter((item) => item._id !== movie._id).slice(0, 4);
 
+    const toggleEdit = () => {
+        setShowEdit(!showEdit);
+    };
+
+    // swap in the edited movie so the page updates without a refresh
+    const editMovie = (editedMovie) => {
+        setMovies(movies.map((item) => {
+            if (item._id === editedMovie._id) {
+                return editedMovie;
+            }
+            return item;
+        }));
+    };
+
+    let editButtonText = "Edit Movie";
+
+    if (showEdit) {
+        editButtonText = "Close Edit";
+    }
+
     const heroStyle = {
         backgroundImage: `linear-gradient(rgba(8, 8, 16, 0.85), rgba(8, 8, 16, 0.85)), url(${server_url + movie.img_name})`
     };
@@ -52,13 +75,23 @@ const Movie = () => {
                         {movie.year} &nbsp;|&nbsp; {movie.runtime && <span>{movie.runtime} &nbsp;|&nbsp; </span>}<span className="rating">&#9733; {movie.rating.toFixed(1)}</span>
                     </p>
                     <p className="movie-tags">
-                        {movie.tags && movie.tags.map((tag) => (
+                        <span className="tag">{movie.genre}</span>
+                        {movie.tags && movie.tags.filter((tag) => tag !== movie.genre).map((tag) => (
                             <span className="tag" key={tag}>{tag}</span>
                         ))}
-                        {!movie.tags && <span className="tag">{movie.genre}</span>}
                     </p>
+                    <button type="button" className="edit-button" onClick={toggleEdit}>{editButtonText}</button>
                 </article>
             </section>
+            {showEdit && (
+                <EditMovieForm
+                    key={movie._id}
+                    movie={movie}
+                    serverUrl={server_url}
+                    onEdit={editMovie}
+                    onClose={toggleEdit}
+                />
+            )}
             <div className="movie-body">
                 <div className="movie-main">
                     {movie.trailer && <section className="trailer">
