@@ -1,11 +1,12 @@
 import "./Movie.css";
 import {useState, useEffect} from "react";
-import {useParams} from "react-router-dom";
+import {useParams, Link} from "react-router-dom";
 import CastCard from "../../components/cast-card/CastCard";
 import ReviewCard from "../../components/review-card/ReviewCard";
 import DetailItem from "../../components/detail-item/DetailItem";
 import MovieCard from "../../components/movie-card/MovieCard";
 import EditMovieForm from "../../components/edit-movie-form/EditMovieForm";
+import DeleteMovie from "../../components/delete-movie/DeleteMovie";
 
 // movies and images come from render server
 const server_url = "https://moviebuzz-backend-fsd2.onrender.com/";
@@ -15,11 +16,16 @@ const Movie = () => {
     const {id} = useParams();
     const [movies, setMovies] = useState([]);
     const [showEdit, setShowEdit] = useState(false);
+    const [showDelete, setShowDelete] = useState(false);
+    // the title of a movie that was just deleted, empty until then
+    const [deletedTitle, setDeletedTitle] = useState("");
 
     // runs when the page loads and again when a different movie is clicked
     useEffect(() => {
         window.scrollTo(0, 0);
         setShowEdit(false);
+        setShowDelete(false);
+        setDeletedTitle("");
 
         const getMovies = async () => {
             const response = await fetch(server_url + "api/movies");
@@ -27,6 +33,16 @@ const Movie = () => {
         };
         getMovies();
     }, [id]);
+
+    if (deletedTitle !== "") {
+        return (
+            <section className="movie-deleted">
+                <h1>{deletedTitle} was deleted</h1>
+                <p>The movie was removed from the server and won't show up on MovieBuzz anymore.</p>
+                <Link to="/browse">Back to Browse</Link>
+            </section>
+        );
+    }
 
     if (movies.length === 0) {
         return <p className="movie-message">Loading movie...</p>;
@@ -42,6 +58,18 @@ const Movie = () => {
 
     const toggleEdit = () => {
         setShowEdit(!showEdit);
+        setShowDelete(false);
+    };
+
+    const toggleDelete = () => {
+        setShowDelete(!showDelete);
+        setShowEdit(false);
+    };
+
+    // take the movie out of state and show the deleted message
+    const removeMovie = (deletedMovie) => {
+        setMovies(movies.filter((item) => item._id !== deletedMovie._id));
+        setDeletedTitle(deletedMovie.title);
     };
 
     // swap in the edited movie so the page updates without a refresh
@@ -80,7 +108,10 @@ const Movie = () => {
                             <span className="tag" key={tag}>{tag}</span>
                         ))}
                     </p>
-                    <button type="button" className="edit-button" onClick={toggleEdit}>{editButtonText}</button>
+                    <div className="movie-buttons">
+                        <button type="button" className="edit-button" onClick={toggleEdit}>{editButtonText}</button>
+                        <button type="button" className="delete-button" onClick={toggleDelete}>Delete Movie</button>
+                    </div>
                 </article>
             </section>
             {showEdit && (
@@ -90,6 +121,14 @@ const Movie = () => {
                     serverUrl={server_url}
                     onEdit={editMovie}
                     onClose={toggleEdit}
+                />
+            )}
+            {showDelete && (
+                <DeleteMovie
+                    movie={movie}
+                    serverUrl={server_url}
+                    onDelete={removeMovie}
+                    onClose={toggleDelete}
                 />
             )}
             <div className="movie-body">

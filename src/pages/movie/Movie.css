@@ -61,16 +61,56 @@
     padding: 80px 5%;
 }
 
-.movie-hero .edit-button {
+.movie-hero .movie-buttons {
+    display: flex;
+    gap: 12px;
     margin-top: 20px;
-    background-color: var(--color-accent);
-    color: var(--color-bg);
+}
+
+.movie-hero .edit-button,
+.movie-hero .delete-button {
     font-weight: bold;
     font-size: 14px;
-    border: none;
     border-radius: 20px;
     padding: 9px 20px;
     cursor: pointer;
+}
+
+.movie-hero .edit-button {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    border: 1px solid var(--color-accent);
+}
+
+.movie-hero .delete-button {
+    background-color: transparent;
+    color: var(--color-error);
+    border: 1px solid var(--color-error);
+}
+
+/* shows after a movie is deleted */
+.movie-deleted {
+    text-align: center;
+    padding: 80px 8%;
+}
+
+.movie-deleted h1 {
+    color: var(--color-success);
+    font-size: 28px;
+}
+
+.movie-deleted p {
+    color: var(--color-text-muted);
+    margin: 15px 0 25px;
+}
+
+.movie-deleted a {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    font-weight: bold;
+    padding: 12px 26px;
+    border-radius: 6px;
 }
 
 .movie-body {
@@ -157,6 +197,10 @@
     .movie-hero .movie-tags {
         justify-content: center;
         flex-wrap: wrap;
+    }
+
+    .movie-hero .movie-buttons {
+        justify-content: center;
     }
 
     .movie-body {
