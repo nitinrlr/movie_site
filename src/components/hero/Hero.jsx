@@ -5,7 +5,7 @@ import jparkHero from "./images/jpark-hero.webp";
 import duneHero from "./images/dune-hero.png";
 import avengersHero from "./images/avengers-hero.png";
 
-const Hero = () => {
+const Hero = (props) => {
     // which slide is showing: 0, 1 or 2
     const [current, setCurrent] = useState(0);
 
@@ -33,7 +33,7 @@ const Hero = () => {
                 title="Jurassic Park"
                 description="An island of prehistoric dinosaurs becomes a fight for survival when the park's attractions escape their enclosures. Every step brings new danger, leaving one question. Who will make it out alive?"
                 rating="9.0"
-                link="/movie/6"
+                link={props.jparkLink}
                 linkText="Details"
                 hidden={current !== 0}
             />

@@ -2,6 +2,12 @@
     padding: 20px 5% 30px;
 }
 
+/* shows until the movies come back from the server */
+.buzzing .loading {
+    color: var(--color-text-muted);
+    padding: 20px 0;
+}
+
 .genres {
     padding: 10px 5% 30px;
 }

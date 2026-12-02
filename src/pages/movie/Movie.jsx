@@ -48,7 +48,7 @@ const Movie = () => {
         return <p className="movie-message">Loading movie...</p>;
     }
 
-    const movie = movies.find((item) => item._id === parseInt(id));
+    const movie = movies.find((item) => item._id === id);
 
     if (!movie) {
         return <p className="movie-message">Sorry, we couldn't find that movie.</p>;
@@ -104,7 +104,7 @@ const Movie = () => {
                     </p>
                     <p className="movie-tags">
                         <span className="tag">{movie.genre}</span>
-                        {movie.tags && movie.tags.filter((tag) => tag !== movie.genre).map((tag) => (
+                        {movie.tags.filter((tag) => tag !== movie.genre).map((tag) => (
                             <span className="tag" key={tag}>{tag}</span>
                         ))}
                     </p>
@@ -146,7 +146,7 @@ const Movie = () => {
                         <h2 className="section-title">Synopsis</h2>
                         <p>{movie.description}</p>
                     </section>}
-                    {movie.cast && <section className="cast">
+                    {movie.cast.length > 0 && <section className="cast">
                         <h2 className="section-title">Starring Cast</h2>
                         <div className="cast-row">
                             {movie.cast.map((person) => (
@@ -159,7 +159,7 @@ const Movie = () => {
                             ))}
                         </div>
                     </section>}
-                    {movie.reviews && <section className="reviews">
+                    {movie.reviews.length > 0 && <section className="reviews">
                         <h2 className="section-title">Community Reviews</h2>
                         {movie.reviews.map((review) => (
                             <ReviewCard
