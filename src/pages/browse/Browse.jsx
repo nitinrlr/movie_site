@@ -25,6 +25,7 @@ const Browse = () => {
     const [movies, setMovies] = useState([]);
     const [showForm, setShowForm] = useState(false);
     const [genre, setGenre] = useState("All");
+    const [sort, setSort] = useState("newest");
 
     useEffect(() => {
         const getMovies = async () => {
@@ -56,13 +57,21 @@ const Browse = () => {
         shownMovies = movies.filter((movie) => movie.genre === genre);
     }
 
+    if (sort === "newest") {
+        shownMovies = [...shownMovies].sort((a, b) => b.year - a.year);
+    } else if (sort === "rating") {
+        shownMovies = [...shownMovies].sort((a, b) => b.rating - a.rating);
+    } else {
+        shownMovies = [...shownMovies].sort((a, b) => a.title.localeCompare(b.title));
+    }
+
     return (
         <div className="browse">
             <section className="browse-top">
                 <h1 className="page-title">Explore Movies</h1>
                 <div className="browse-actions">
                     <button type="button" className="add-button" onClick={toggleForm}>{formButtonText}</button>
-                    <select id="sort">
+                    <select id="sort" value={sort} onChange={(e) => setSort(e.target.value)}>
                         <option value="newest">Sort: Newest</option>
                         <option value="rating">Sort: Rating</option>
                         <option value="title">Sort: A-Z</option>

@@ -30,7 +30,7 @@ const AddMovieForm = (props) => {
 
             if (response.status === 200) {
                 const movie = await response.json();
-                setResult(movie.title + " was added! You can find it at the end of the list.");
+                setResult(movie.title + " was added to the list!");
                 setStatus("success");
                 form.reset();
                 setPreview("");
