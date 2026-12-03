@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/movie_site/static/css/main.9d1ec3db.css",
-    "main.js": "/movie_site/static/js/main.ad592123.js",
+    "main.js": "/movie_site/static/js/main.d2f7bff8.js",
     "static/media/avengers-hero.png": "/movie_site/static/media/avengers-hero.a252002f84d52c97ee89.png",
     "static/media/dune-hero.png": "/movie_site/static/media/dune-hero.d7239c9e4e8fc577921c.png",
     "static/media/theater.png": "/movie_site/static/media/theater.9b813ef04ed5eb892604.png",
@@ -14,10 +14,10 @@
     "index.html": "/movie_site/index.html",
     "static/media/x.svg": "/movie_site/static/media/x.fecf5dd7cac8697bc838177ac3fda15c.svg",
     "main.9d1ec3db.css.map": "/movie_site/static/css/main.9d1ec3db.css.map",
-    "main.ad592123.js.map": "/movie_site/static/js/main.ad592123.js.map"
+    "main.d2f7bff8.js.map": "/movie_site/static/js/main.d2f7bff8.js.map"
   },
   "entrypoints": [
     "static/css/main.9d1ec3db.css",
-    "static/js/main.ad592123.js"
+    "static/js/main.d2f7bff8.js"
   ]
 }
